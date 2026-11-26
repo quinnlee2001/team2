@@ -99,21 +99,17 @@ body.gated{overflow:hidden}
 .gate-sheet{background:var(--paper);width:100%;max-width:31rem;margin:auto;padding:1.8rem clamp(1.2rem,5vw,2.2rem);box-shadow:6px 6px 0 #0d1110;position:relative}
 .gate-sheet h2{text-align:center;font-size:1.4rem}
 .gate-pa{margin:0 0 1.2rem;font-family:"Nanum Gothic Coding",monospace;font-size:.95rem;color:var(--faded)}
-.ticket{margin:1.4rem auto 0;width:9rem;border:1px dashed var(--ink);background:#fff;text-align:center;padding:.6rem .4rem;font-family:"Nanum Gothic Coding",monospace}
-.ticket b{display:block;font-size:2.6rem;line-height:1.1}
+.ticket{margin:0 0 .8rem auto;width:6.5rem;border:1px dashed var(--ink);background:#fff;text-align:center;padding:.6rem .4rem;font-family:"Nanum Gothic Coding",monospace}
+.ticket b{display:block;font-size:1.6rem;line-height:1.1}
+.gate-paper{margin:0 0 1rem;padding:.9rem 1rem}
+.gate-paper h3{font-size:1.05rem}.gate-paper h3 .mono{font-size:.8rem;font-weight:400}
+.gate-paper dl{font-size:.88rem}
 .clerk{margin:.2rem 0 .9rem;font-weight:700;font-size:.95rem}
 .clerk i{font-style:normal;color:var(--faded);font-weight:400}
-.gate-form{margin:0;display:grid;grid-template-columns:8.6em 1fr;row-gap:.35rem;align-items:end;font-size:.92rem}
-.gate-form label{font-weight:700}
-.gate-form input{width:100%;font:inherit;padding:.15rem .2rem;border:0;border-bottom:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:0}
-.gate-form input::placeholder{color:#a39d8d}
-.gate-form input[readonly]{color:var(--stamp);font-family:"Nanum Gothic Coding",monospace;font-weight:700;cursor:not-allowed}
-@media (max-width:420px){.gate-form{grid-template-columns:1fr}.gate-form label{margin-top:.3rem}}
-.gate-msg{min-height:1.7em;margin:.7rem 0 0;font-size:.9rem;font-weight:700}
 .gate-go{display:block;width:100%;margin-top:.4rem;padding:.7rem;font-family:"Nanum Gothic Coding",monospace;font-weight:700;font-size:1.15rem;color:var(--paper);background:var(--stamp);border:0;cursor:pointer}
 .gate-go:disabled{opacity:.7;cursor:default}
 .gate-note{margin:.8rem 0 0;text-align:center;color:var(--faded);font-size:.82rem}
-.done{position:absolute;right:1.2rem;top:3.4rem;padding:.2rem .9rem;border:4px solid var(--stamp);border-radius:.4rem;color:var(--stamp);font-family:"Nanum Gothic Coding",monospace;font-weight:700;font-size:1.7rem;opacity:0;transform:rotate(-12deg) scale(2.2);transition:opacity .2s,transform .2s;pointer-events:none}
+.done{position:absolute;right:1.4rem;bottom:6.6rem;padding:.2rem .9rem;border:4px solid var(--stamp);border-radius:.4rem;color:var(--stamp);font-family:"Nanum Gothic Coding",monospace;font-weight:700;font-size:1.7rem;opacity:0;transform:rotate(-12deg) scale(2.2);transition:opacity .2s,transform .2s;pointer-events:none}
 .gate.stamped .done{opacity:.9;transform:rotate(-12deg) scale(1)}
 @media (prefers-reduced-motion:reduce){.done{transition:none}}
 </style>
@@ -121,28 +117,23 @@ body.gated{overflow:hidden}
 <body>
 
 <div class="gate" id="gate" hidden>
-  <div class="gate-sheet" id="step1">
-    <p class="gate-pa">「인천도시위생공단입니다. 번호표를 뽑고 기다려 주십시오. 본 공단은 시민의 쾌적한 내일을 처리합니다.」</p>
-    <button class="gate-go" type="button" id="ticketBtn">번호표 뽑기</button>
+  <div class="gate-sheet">
+    <span class="done" aria-hidden="true">접수</span>
+    <p class="gate-pa">「인천도시위생공단입니다. 본 공단은 시민의 쾌적한 내일을 처리합니다.」</p>
+    <div class="ticket" aria-hidden="true"><span>대기 번호</span><b>4</b></div>
+    <p class="clerk"><i>4번 창구 ·</i> "스캔은 스캔이고 양식은 양식입니다."</p>
+    <div class="form gate-paper" aria-label="채용 등록 양식 견본">
+      <h3>채용 등록 양식 <span class="mono">(제4호 서식)</span></h3>
+      <dl>
+        <dt>소속</dt><dd class="na">해당 없음</dd>
+        <dt>성명 / 나이 / 성별</dt><dd>기밀</dd>
+        <dt>의체·속단말 내역</dt><dd>없음</dd>
+        <dt>특채 사유</dt><dd>기밀</dd>
+      </dl>
+    </div>
+    <button class="gate-go" type="button" id="stampBtn">도장 찍고 들어가기</button>
     <p class="gate-note">이 안내문은 가상의 이야기를 소개합니다.</p>
   </div>
-  <form class="gate-sheet" id="step2" hidden novalidate autocomplete="off">
-    <span class="done" aria-hidden="true">접수</span>
-    <div class="ticket" style="margin:0 0 1rem auto;width:6.5rem;padding:.3rem"><span>대기 번호</span><b style="font-size:1.6rem">4</b></div>
-    <p class="clerk"><i>4번 창구 ·</i> "스캔은 스캔이고 양식은 양식입니다. 자필로 쓰세요."</p>
-    <h2>채용 등록 양식 <span class="mono" style="font-size:.85rem;font-weight:400">(제4호 서식)</span></h2>
-    <div class="gate-form">
-      <label for="f0">소속</label><input id="f0" value="해당 없음" readonly aria-describedby="gateMsg">
-      <label for="f1">성명 / 나이 / 성별</label><input id="f1" placeholder="기밀">
-      <label for="f2">의체·속단말 내역</label><input id="f2" placeholder="없음">
-      <label for="f3">특채 사유</label><input id="f3" placeholder="기밀">
-      <label for="f4">미납 채무·할부</label><input id="f4" placeholder="없음">
-      <label for="f5">비상 연락처</label><input id="f5" placeholder="없음">
-    </div>
-    <p class="gate-msg" id="gateMsg" aria-live="polite"></p>
-    <button class="gate-go" type="submit" id="stampBtn">도장 찍기</button>
-    <p class="gate-note">칸은 비워 두셔도 됩니다. 적으신 내용은 어디에도 저장되거나 전송되지 않습니다.</p>
-  </form>
 </div>
 
 <div class="tube" aria-hidden="true"></div>
@@ -319,22 +310,16 @@ body.gated{overflow:hidden}
 
 <script>
 (function(){
-  var gate=document.getElementById('gate'),s1=document.getElementById('step1'),s2=document.getElementById('step2');
-  var tb=document.getElementById('ticketBtn'),sb=document.getElementById('stampBtn'),msg=document.getElementById('gateMsg'),f0=document.getElementById('f0');
+  var gate=document.getElementById('gate'),sb=document.getElementById('stampBtn');
   var behind=document.querySelectorAll('.tube,.pa,header,nav,main,footer');
   function lock(on){for(var i=0;i<behind.length;i++){behind[i].inert=on;}document.body.classList.toggle('gated',on);gate.hidden=!on;}
   var saved=null;try{saved=sessionStorage.getItem('team2-stamp');}catch(e){}
-  if(saved===null){lock(true);tb.focus();}
-  tb.addEventListener('click',function(){s1.hidden=true;s2.hidden=false;document.getElementById('f1').focus();});
-  function nope(){msg.textContent='"소속 칸은 고치지 마세요. 오타 아닙니다."';}
-  f0.addEventListener('click',nope);f0.addEventListener('keydown',function(e){if(e.key!=='Tab'){nope();}});
-  s2.addEventListener('submit',function(e){
-    e.preventDefault();
+  if(saved===null){lock(true);sb.focus();}
+  sb.addEventListener('click',function(){
     try{sessionStorage.setItem('team2-stamp','1');}catch(e){}
     gate.classList.add('stamped');sb.disabled=true;
-    msg.textContent='"지하 2층은 계단으로 내려가세요. 승강기는 지하 1층까지만 갑니다."';
     var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    setTimeout(function(){lock(false);},still?0:1800);
+    setTimeout(function(){lock(false);},still?0:800);
   });
 })();
 </script>
