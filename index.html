@@ -44,8 +44,10 @@ h1 em{font-style:normal;color:var(--stamp);background:var(--paper);padding:0 .25
 
 nav{position:sticky;top:0;z-index:5;background:var(--wall-deep);border-top:1px solid var(--steel);border-bottom:1px solid var(--steel);margin-bottom:2.4rem}
 nav ul{list-style:none;margin:0 auto;padding:0;max-width:52rem;display:flex;justify-content:center;flex-wrap:wrap}
-nav a{display:block;padding:.6rem .9rem;font-family:"Nanum Gothic Coding",monospace;font-size:.98rem;color:var(--paper);text-decoration:none}
+nav a{display:block;padding:.6rem .6rem;font-family:"Nanum Gothic Coding",monospace;font-size:.95rem;color:var(--paper);text-decoration:none;white-space:nowrap}
 nav a:hover{color:#fff;text-decoration:underline}
+nav .hub a{color:var(--steel)}
+@media (max-width:720px){nav ul{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}nav ul::-webkit-scrollbar{display:none}}
 
 main{max-width:52rem;margin:0 auto 4rem;padding:0 1rem}
 .sheet{background:var(--paper);padding:2.2rem clamp(1.2rem,5vw,3rem) 2.2rem clamp(2.2rem,7vw,4rem);margin-bottom:1.6rem;box-shadow:6px 6px 0 var(--wall-deep);position:relative;scroll-margin-top:4rem}
@@ -78,6 +80,30 @@ p{margin:0 0 1rem}
 .say{display:block;font-style:normal;font-weight:700;font-size:.88rem;line-height:1.55;margin-top:.5rem;padding-left:.5rem;border-left:3px solid var(--c)}
 @media (max-width:760px){.people{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:540px){.people{grid-template-columns:1fr}.person{display:grid;grid-template-columns:104px 1fr}.photo{align-self:start;border-bottom:0;border-right:1px solid var(--ink)}}
+
+.sub{margin:2rem 0 .7rem;padding-top:1rem;border-top:1px solid var(--ink);font-size:1.25rem}
+.life{list-style:none;margin:0 0 1rem;padding:0}
+.life li{margin:0 0 .7rem;padding-left:.8rem;border-left:3px solid var(--teal)}
+.life b{font-family:"Nanum Gothic Coding",monospace}
+.fac{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;margin:0 0 1rem}
+.fac>div,.stat{background:var(--card);border:1px solid var(--ink);border-top:6px solid var(--c,var(--ink));padding:.8rem 1rem}
+.fac h4,.stat h4{margin:0;font-weight:800;font-size:1.2rem;color:var(--c,var(--ink))}
+.fac dl,.stat dl{margin:.4rem 0 0;display:grid;grid-template-columns:max-content 1fr;column-gap:.6rem;row-gap:.25rem;font-size:.93rem;line-height:1.65}
+.fac dt,.stat dt{font-family:"Nanum Gothic Coding",monospace;font-weight:700;font-size:.85rem;color:var(--faded);padding-top:.1rem}
+.fac dd,.stat dd{margin:0}
+.places{list-style:none;margin:1.2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem}
+.places li{margin:0;background:var(--card);border:1px solid var(--ink);border-left:8px solid var(--c,var(--ink));padding:.6rem .8rem .7rem}
+.places b{display:block;font-weight:800;font-size:1.1rem}
+.places span{display:block;font-size:.92rem;line-height:1.65}
+.stats7{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;margin:1.2rem 0}
+.stat.wide,.versus{grid-column:1/-1}
+.stat .what{margin:.3rem 0 .4rem;font-size:.97rem}
+.versus{margin:0;padding:.5rem .8rem;border:1px dashed var(--ink);font-size:.95rem}
+.first{border:2px solid var(--ink);background:var(--card);padding:1rem 1.1rem;margin:1.2rem 0}
+.first p{margin:.4rem 0 0}
+.first .cap{margin:.9rem 0 0;font-family:"Nanum Gothic Coding",monospace;font-size:.82rem;color:var(--faded)}
+.statline{display:block;margin:.3rem 0 0;padding:.5rem .7rem;background:var(--wall-deep);color:var(--tube);font-family:"Nanum Gothic Coding",monospace;font-size:.84rem;line-height:1.6;word-break:break-all}
+@media (max-width:640px){.fac,.stats7,.places{grid-template-columns:1fr}.fac dl,.stat dl{grid-template-columns:1fr;row-gap:0}.fac dd,.stat dd{margin-bottom:.35rem}}
 
 .form{border:2px solid var(--ink);padding:1.2rem 1.3rem;margin:1.2rem 0;background:var(--card);position:relative}
 .form h3{text-align:center;margin-bottom:.8rem}
@@ -148,7 +174,7 @@ body.gated{overflow:hidden}
   <p class="docno">문서번호: 해당 없음 · 수신: 신규 발령자 · 발신: (공란)</p>
   <h1><img class="title-logo" src="images/title-logo.webp" alt="특수폐기물 2팀은 없는 부서입니다" width="1200" height="427"></h1>
   <p class="greet">발령을 축하드립니다. 소속: 해당 없음.<br>본 부서는 존재하지 않으므로 문의에 답하지 않습니다. 아래 안내문을 읽어 주십시오.</p>
-  <p class="count">등장인물 20명(남 10·여 10) · 스탯 7종 · 엔딩 10종</p>
+  <p class="count">등장인물 20명(남 10·여 10) · 조 넷 · 장소 12곳 · 수치 7종 · 엔딩 10종</p>
   <table class="sign" aria-label="결재란">
     <tr><th>담당</th><th>팀장</th><th>배출자</th></tr>
     <tr><td><span class="seal">문</span></td><td><span class="seal">추</span></td><td></td></tr>
@@ -159,9 +185,12 @@ body.gated{overflow:hidden}
   <ul>
     <li><a href="#world">이곳은</a></li>
     <li><a href="#words">부서의 말</a></li>
+    <li><a href="#places">다니실 곳</a></li>
     <li><a href="#people">사람들</a></li>
     <li><a href="#register">등록</a></li>
+    <li><a href="#numbers">숫자</a></li>
     <li><a href="#guide">할 수 있는 일</a></li>
+    <li class="hub"><a href="https://quinnlee2001.github.io/">다른 이야기 보기 →</a></li>
   </ul>
 </nav>
 
@@ -174,6 +203,35 @@ body.gated{overflow:hidden}
   <p>인천도시위생공단 청사 지하 2층, 옛 소각로 관리동에 <b>'특수폐기물 2팀'</b>이라는 문패가 있습니다. 조직도에도 예산서에도 인사 기록에도 없는 부서입니다. 높은 분들이 버리고 싶은 일을 대신 버려 주는 곳입니다. 속단말에 남은 실수를 지우고, 다른 부서의 사고를 덮고, 공식적으로 일어나지 않은 일의 현장을 치웁니다. 예산이 없어 경비는 사무용품비로 올리고, 다쳐도 산재가 안 되고, 잘한 일은 기록에 남지 않습니다.</p>
   <p>팀원은 전부 약점 잡혀 끌려온 사람들입니다. 목줄은 폭탄이 아니라 생활입니다. 할부금, 거래 조건, 담보 계약, 징계 기록. 채용 계약서마다 '특약'이 한 줄씩 붙어 있고, 그것을 다 채우면 1팀으로 '전출'된다고 합니다. 1팀이 어디 있는지는 아무도 모릅니다. 전출 간 사람은 연락이 없습니다.</p>
   <p>당신은 3년 만에 온 신입입니다. 채용 공고는 난 적이 없고, 합격 통보는 발신자 없는 문자 한 줄이었습니다. 특약 칸이 아직 비어 있는 유일한 팀원이고, 처리 대장에 이름이 한 번도 오르지 않은 깨끗한 도장을 갖고 있습니다. 그래서 스무 명이 저마다 볼일을 들고 당신을 찾아옵니다.</p>
+
+  <h3 class="sub">어쩌다 이런 부서가 생겼나</h3>
+  <p>2070년대 인천 사람은 거의 모두 머릿속에 속단말을 심었습니다. 본 것과 들은 것이 기록으로 남습니다. 편리한 만큼, 높은 분들의 실수도 남의 머릿속에 기록으로 남습니다.</p>
+  <p>남의 속단말 기록을 지우는 일은 불법입니다. 그래서 그 일은 조직도에 없는 부서로 내려옵니다. 공단 청사 지하 2층, 쓰지 않는 소각로 옆입니다. 문패는 있는데 층별 안내도에는 없습니다.</p>
+  <p>갈아 끼운 기계 몸은 도원정공이 만들고, 할부는 자회사 도원캐피탈이 받습니다. 인천의 의체 시장은 이 회사 하나가 쥐고 있습니다. 시청과 회사는 서로 빚이 있습니다.</p>
+
+  <h3 class="sub">지하 2층에서 사는 법</h3>
+  <ul class="life">
+    <li><b>돈.</b> 급여는 '폐기물 처리 용역비'라는 이름으로 건마다 나옵니다. 경비는 사무용품비 영수증으로 올리는데 반려될 때가 있습니다. 다쳐도 산재가 안 됩니다. 의체가 있는 사람은 다달이 할부를 냅니다. 밀리면 팔다리가 잠기고, 싼 요금제로 바꾸면 몸에서 광고가 나옵니다.</li>
+    <li><b>일.</b> 일은 처리 의뢰서 한 장으로 내려옵니다. 폐기물 등급, 장소, 기한만 적혀 있고 배출자 칸은 비어 있습니다. 팀장이 둘이나 셋을 조로 묶고, 공단 청소차를 타고 나갑니다. 끝나면 처리 대장에 한 줄이 남습니다. 일의 절반은 쩨쩨하고 우습습니다. 국장의 술자리 영상, 잘못 보낸 결재 문서, 주차장의 긁힌 관용차. 현장은 의뢰서보다 늘 조금 더 나쁩니다.</li>
+    <li><b>하루.</b> 새벽 수거 시간에 다니면 청소차에는 아무도 눈길을 주지 않습니다. 긴 수거에서는 차가 사무실이고 식당이고 잠자리입니다. 밥은 지하 구내식당에서 청소 인력과 같이 먹고, 메뉴는 요일마다 같습니다. 1층 위의 직원들은 지하 사람들을 '해당 없음'이라 부르며 눈을 마주치지 않습니다.</li>
+    <li><b>불문율.</b> 사람은 폐기물이 아닙니다. 2팀은 사람을 해치는 부서가 아니고, 윗선이 가끔 그것을 바랄 때가 이 부서의 무거운 일입니다.</li>
+    <li><b>입.</b> 2팀의 일은 밖에서 말할 수 없습니다. 말해도 믿을 기록이 없습니다.</li>
+  </ul>
+
+  <h3 class="sub">누가 무엇을 쥐었나</h3>
+  <div class="fac">
+    <div style="--c:var(--vol)"><h4>지하의 2팀</h4><dl><dt>쥔 것</dt><dd>처리 대장, 그리고 높은 분들이 버린 일을 직접 치운 손</dd><dt>바라는 것</dt><dd>제 특약을 다 채우고 여기서 나가는 것</dd><dt>서로는</dt><dd>사정과 특약을 묻지 않습니다. 본인이 밝힐 몫입니다.</dd></dl></div>
+    <div style="--c:var(--stamp)"><h4>시청의 윗선</h4><dl><dt>쥔 것</dt><dd>의뢰서와 특약. 특약의 조건은 윗선이 고칠 수 있고, 실제로 자주 고칩니다.</dd><dt>바라는 것</dt><dd>버리고 싶은 일이 없던 일이 되는 것. 남의 실수는 지우지 않고 남겨 두는 쪽을 가장 좋아합니다.</dd><dt>2팀과는</dt><dd>보좌관 차윤경이 웃으면서 의뢰서를 들고 내려옵니다.</dd></dl></div>
+    <div style="--c:var(--faded)"><h4>공단</h4><dl><dt>쥔 것</dt><dd>청사와 청소차, 사무용품비</dd><dt>바라는 것</dt><dd>지하 2층을 끝까지 모르는 것으로 남는 것</dd><dt>2팀과는</dt><dd>이사장 탁정길은 복도에서 마주치면 못 본 척합니다.</dd></dl></div>
+    <div style="--c:var(--bail)"><h4>검찰</h4><dl><dt>쥔 것</dt><dd>감옥 대신 이곳으로 온 보석조 넷의 거래 조건</dd><dt>바라는 것</dt><dd>넷이 약속한 건수를 채우는 것. 다만 그 건수는 자주 바뀝니다.</dd><dt>2팀과는</dt><dd>검사 여상우가 조건이 바뀔 때마다 통보하러 옵니다.</dd></dl></div>
+    <div style="--c:var(--loan)"><h4>도원정공과 도원캐피탈</h4><dl><dt>쥔 것</dt><dd>인천의 기계 몸과 그 할부</dd><dt>바라는 것</dt><dd>다달이 들어오는 납부금</dd><dt>2팀과는</dt><dd>채권 과장 은채령이 할부조 셋을 보러 다달이 옵니다. 상냥한 독촉장입니다.</dd></dl></div>
+    <div style="--c:var(--out)"><h4>항만</h4><dl><dt>쥔 것</dt><dd>밀수 부품과 소문</dd><dt>바라는 것</dt><dd>값을 치를 손님</dd><dt>2팀과는</dt><dd>부품상 깡통의 가게가 야적장 끝 컨테이너에 있고, 정비실의 거래처입니다.</dd></dl></div>
+  </div>
+
+  <h3 class="sub">당신의 자리</h3>
+  <p>당신은 3년 만에 온 신입입니다. 특약 칸이 아직 비어 있는 유일한 팀원이고, 깨끗한 도장을 갖고 있습니다. 처음에는 어느 조도 아닙니다. 대장에 줄이 생기기 전에는 혼자 수거를 나가지 못하고, 누구든 신입을 제 조에 데려가려 합니다.</p>
+  <p>인사팀 창구에서 낸 양식에 적은 것이 곧 당신입니다. 몸을 얼마나 바꿨는지, 무슨 기술이 있는지, 무엇을 들고 왔는지, 왜 특채됐는지. '없음'이나 '기밀'로 넘긴 칸은 그대로 남습니다.</p>
+  <p>내려온 일을 지울지, 덮을지, 남겨 둘지, 거부할지는 당신이 고릅니다. 팀 편에 서면 윗선의 눈 밖에 나고, 윗선의 사람이 되면 지하에서 말이 끊깁니다.</p>
 </section>
 
 <section class="sheet" id="words">
@@ -192,6 +250,26 @@ body.gated{overflow:hidden}
     <tr><th>처리 대장</th><td>누가 몇 건을 처리했는지 적는 장부. 2팀에 남는 유일한 기록입니다.</td></tr>
     <tr><th>해당 없음</th><td>2팀 사람을 가리키는 청사의 은어.</td></tr>
   </table>
+</section>
+
+<section class="sheet" id="places">
+  <p class="formno">제2호의2 서식 · 출장지 안내</p>
+  <h2>다니실 곳 <small class="mono">청사 다섯 곳, 차 한 대, 인천 여섯 곳</small></h2>
+  <p>지하 2층에서 나서면 청소차가 닿는 곳은 어디든 출장지입니다. 출장비는 나오지 않습니다.</p>
+  <ul class="places">
+    <li style="--c:var(--vol)"><b>2팀 사무실</b><span>청사 지하 2층, 옛 소각로 관리동. 승강기는 지하 1층까지만 가고 한 층은 계단입니다. 창문이 없고 형광등 하나가 늘 깜빡입니다.</span></li>
+    <li style="--c:var(--faded)"><b>인사팀 창구</b><span>청사 1층. 번호표 기계는 늘 4번만 부릅니다. 이야기가 시작되는 곳입니다.</span></li>
+    <li style="--c:var(--vol)"><b>정비실</b><span>지하 2층 끝의 옛 보일러실. 서랍마다 팀원의 이름표가 붙어 있습니다.</span></li>
+    <li style="--c:var(--faded)"><b>구내식당</b><span>지하. 청소 인력과 2팀이 같이 쓰고, 외상 장부가 있습니다.</span></li>
+    <li style="--c:var(--stamp)"><b>지하 3층 문서고</b><span>잠겨 있습니다. 전출 간 사람들의 대장이 있다는 소문이 있습니다.</span></li>
+    <li style="--c:var(--vol)"><b>수거 차량</b><span>겉은 여느 청소차이고 뒤 칸이 작업실입니다. 계기판 옆에 무사고 일수가 적혀 있습니다.</span></li>
+    <li style="--c:var(--post)"><b>신도심</b><span>송도와 청라의 간척지에 선 유리 건물들. 배출자들이 삽니다. 건물마다 출입 기록이 남아 청소 용역 차림으로 들어갑니다.</span></li>
+    <li style="--c:var(--loan)"><b>남동 공단</b><span>녹슨 공장 지대. 의체 부품이 여기서 나옵니다.</span></li>
+    <li style="--c:var(--out)"><b>항만</b><span>컨테이너 야적장과 부두. 정식 부품과 밀수 부품이 같은 배로 들어옵니다.</span></li>
+    <li style="--c:var(--bail)"><b>구도심</b><span>동인천과 배다리의 낡은 골목. 기록이 덜 남고, 속단말 없는 노인과 할부가 잠긴 사람들이 삽니다.</span></li>
+    <li style="--c:var(--out)"><b>매립지</b><span>서쪽 끝. 넓고 조용해서 남의 눈을 피한 만남이 여기서 이뤄집니다.</span></li>
+    <li style="--c:var(--post)"><b>영종</b><span>공항. 드나드는 사람과 짐이 모두 기록됩니다. 높은 분이 급히 떠나거나 돌아올 때 의뢰가 생깁니다.</span></li>
+  </ul>
 </section>
 
 <section class="sheet" id="people">
@@ -295,6 +373,42 @@ body.gated{overflow:hidden}
   </div>
 </section>
 
+<section class="sheet" id="numbers">
+  <p class="formno">제4호의2 서식 · 수치 안내</p>
+  <h2>상태창의 숫자 일곱 <small class="mono">용역비 · 몸 · 처리 · 신뢰 · 신임 · 약점 · 노출</small></h2>
+  <p>응답마다 끝에 붙는 상태창의 '[스탯]' 줄에 숫자 일곱 개가 적힙니다. 가진 돈, 몸의 상태, 처리 대장의 건수, 지하 사람들이 당신을 믿는 정도, 윗선이 당신을 쓸모 있게 보는 정도, 윗선이 쥔 당신의 목줄, 그리고 2팀의 일이 바깥에 드러난 정도입니다. 숫자는 이 줄에서만 셉니다. 걷기, 이동, 대화, 말뿐인 약속으로는 바뀌지 않고, 숫자를 고쳐 달라고 해도 그대로입니다. 바뀐 숫자 옆에는 까닭이 짧게 붙습니다.</p>
+
+  <div class="first">
+    <h3>처음 숫자</h3>
+    <p>창구에서 양식을 낼 때는 용역비 30, 몸 100, 처리 0, 신뢰 0, 신임 0, 약점 10, 노출 10입니다.</p>
+    <p class="cap">첫 장면의 줄</p>
+    <code class="statline">[스탯]: 용역비 30｜몸 100｜처리 0｜신뢰 0｜신임 0｜약점 10｜노출 10</code>
+    <p class="cap">일반 폐기물 한 건을 조용히 끝낸 날 (보기)</p>
+    <code class="statline">[스탯]: 용역비 50(+20 일반 1건)｜몸 88(-12 새벽 수거)｜처리 1(+1 일반 1건)｜신뢰 0｜신임 5(+5 시킨 대로 끝냄)｜약점 10｜노출 5(-5 조용히 끝냄)</code>
+    <p class="cap">상태창의 머리줄 (보기). 며칠째인지, 몇 턴째인지, 지금 몇 시 몇 분인지, 어디인지가 적힙니다.</p>
+    <code class="statline">[2일째｜14턴｜21:40｜구내식당]</code>
+  </div>
+
+  <div class="stats7">
+    <div class="stat" style="--c:var(--bail)"><h4>용역비</h4><p class="what">가진 돈입니다. 만 원이 1입니다.</p>
+      <dl><dt>오를 때</dt><dd>의뢰를 끝낼 때. 일반은 수십, 지정은 백 가까이, 특수는 수백.</dd><dt>내릴 때</dt><dd>끼니와 차비는 1씩, 의체 수리, 할부.</dd><dt>반응</dt><dd>바닥나면 순자 이모가 외상 장부에 이름을 적고, 할부가 있으면 독촉 알림이 옵니다. 넉넉하면 수리를 미루지 않아도 되고 항만의 부품상이 먼저 연락합니다. 없는 부서 사람이 가질 돈이 아닐 만큼 많으면 윗선과 도원캐피탈이 출처를 궁금해합니다.</dd></dl></div>
+    <div class="stat" style="--c:var(--vol)"><h4>몸</h4><p class="what">몸과 의체의 상태입니다. 0에서 100까지이고 100에서 시작합니다.</p>
+      <dl><dt>오를 때</dt><dd>끼니, 간식과 약, 한숨 돌리기, 하룻밤 잠, 정비실. 먹고 자고 정비받으면 꼭 오릅니다.</dd><dt>내릴 때</dt><dd>밤샘 수거, 굶음, 고장, 부상. 크게 다치면 한 번에 크게 깎입니다.</dd><dt>반응</dt><dd>절반 밑이면 힘쓰는 일이 불리해지고, 얼굴과 걸음에 티가 나 정비 담당의 명세서 비고 칸이 길어집니다. 바닥 가까이면 뛰거나 버티는 일이 거의 안 됩니다. 할부가 밀려 의체가 잠기면 풀릴 때까지 절반을 넘지 못합니다.</dd></dl></div>
+    <div class="stat wide" style="--c:var(--ink)"><h4>처리</h4><p class="what">처리 대장에 당신 이름으로 오른 건수입니다.</p>
+      <dl><dt>오를 때</dt><dd>의뢰 하나를 끝낼 때마다 1. 지우든 덮든 남겨 두든 끝낸 것으로 칩니다.</dd><dt>내릴 때</dt><dd>내리지 않습니다. 거부하거나 실패한 건은 오르지 않을 뿐입니다.</dd><dt>반응</dt><dd>줄이 없을 때는 혼자 수거를 못 나가고 누구든 신입을 데려가려 합니다. 제 줄이 생기면 조를 짤 때 의견을 묻고, 줄이 쌓이면 팀장이 조를 맡기며 무거운 일이 당신 앞으로 옵니다.</dd></dl></div>
+    <div class="stat" style="--c:var(--teal)"><h4>신뢰</h4><p class="what">2팀 사람들이 당신을 믿는 정도입니다. -100에서 100까지이고 0에서 시작합니다.</p>
+      <dl><dt>오를 때</dt><dd>팀원의 사정을 덮어 주거나 책임을 함께 질 때.</dd><dt>내릴 때</dt><dd>팀의 일을 흘리거나 약속을 어긴 것이 알려질 때.</dd><dt>반응</dt><dd>낮으면 당신이 들어올 때 말이 끊기고, 서류가 당신만 거르고 돕니다. 오르면 정비실 서랍과 구내식당 외상 장부에 이름이 오르고 일거리를 먼저 귀띔해 줍니다. 아주 높으면 대장에 적지 않는 일을 함께 합니다.</dd></dl></div>
+    <div class="stat" style="--c:var(--post)"><h4>신임</h4><p class="what">윗선이 당신을 쓸모 있게 보는 정도입니다. -100에서 100까지이고 0에서 시작합니다.</p>
+      <dl><dt>오를 때</dt><dd>의뢰를 시킨 대로 끝낼 때. 지우지 않고 남겨 두는 재활용이면 더.</dd><dt>내릴 때</dt><dd>의뢰를 거부하거나 배출자가 드러나게 할 때.</dd><dt>반응</dt><dd>낮으면 차윤경의 웃음이 얇아지고 용역비 지급이 늦어집니다. 오르면 의뢰서에 당신 이름이 지정되어 내려오고 경비 영수증이 반려되지 않습니다. 아주 높으면 거절하기 어려운 일이 옵니다.</dd></dl></div>
+    <p class="versus">신뢰와 신임은 맞서는 숫자입니다. 팀 편에 설수록 윗선의 눈 밖에 나고, 윗선의 일을 잘할수록 지하의 눈이 달라집니다.</p>
+    <div class="stat" style="--c:var(--stamp)"><h4>약점</h4><p class="what">윗선이 쥔 당신의 목줄입니다. 계약서의 빈 특약 칸이 얼마나 채워졌는지입니다. 0에서 100까지이고 10에서 시작합니다.</p>
+      <dl><dt>오를 때</dt><dd>당신의 사정(빚, 지난 일, 아끼는 사람)이 윗선의 귀에 들어갈 때.</dd><dt>내릴 때</dt><dd>사정을 정리하거나 덮을 때.</dd><dt>반응</dt><dd>낮으면 특약 칸이 비어 있어 누구도 당신을 붙잡아 둘 수 없습니다. 오르면 특약 칸에 한 줄이 생기고 차윤경이 그 일을 아는 듯이 말합니다. 더 오르면 거부하면 무슨 일이 생기는지 통보가 옵니다.</dd></dl></div>
+    <div class="stat" style="--c:var(--out)"><h4>노출</h4><p class="what">2팀의 일이 바깥에 드러난 정도입니다. 0에서 100까지이고 10에서 시작합니다. 당신 혼자가 아니라 지하 2층 전체의 시계입니다.</p>
+      <dl><dt>오를 때</dt><dd>수거 현장을 남이 보거나 기록이 남을 때.</dd><dt>내릴 때</dt><dd>일을 조용히 끝낼 때.</dd><dt>반응</dt><dd>낮으면 아무도 지하 2층을 모르고 청사는 평소대로 돌아갑니다. 오르면 청사에 뒷말이 돌고 윗선이 경위서를 요구합니다. 더 오르면 기자와 감사가 청사를 기웃거리고 의뢰가 끊깁니다. 아주 높으면 누군가 문패 사진을 쥐었습니다.</dd></dl></div>
+  </div>
+  <p class="note">엔딩 열 가지도 이 줄을 봅니다. 조건은 적지 않습니다.</p>
+</section>
+
 <section class="sheet" id="guide">
   <p class="formno">제5호 서식 · 업무 분장</p>
   <h2>무엇을 할 수 있나요</h2>
@@ -302,6 +416,7 @@ body.gated{overflow:hidden}
     <li>내려온 일을 지울지, 덮을지, 남겨 둘지, 거부할지 고릅니다.</li>
     <li>팀 편에 서거나, 윗선의 사람이 됩니다.</li>
     <li>전출 간 사람들이 왜 연락이 없는지 쫓습니다.</li>
+    <li>상태창의 숫자 일곱(용역비, 몸, 처리, 신뢰, 신임, 약점, 노출)이 선택에 따라 움직이고 엔딩을 가릅니다. <a href="#numbers">숫자 설명 보기</a></li>
     <li>엔딩은 열 가지입니다. 조건은 적지 않습니다.</li>
     <li>등장인물은 전원 성인입니다.</li>
   </ul>
@@ -320,6 +435,7 @@ body.gated{overflow:hidden}
   <p>본 안내문은 가상의 이야기를 소개합니다. 실제 기관, 기업, 인물, 단체와 관계가 없습니다.</p>
   <p>등장인물은 전원 성인입니다. 인물 그림은 NeoWave 님의 스타일 LoRA 'RetroAnime style'(<a href="https://civitai.com/models/1021640" target="_blank" rel="noopener">civitai.com/models/1021640</a>)을 썼습니다.</p>
   <p class="mono">본 부서는 존재하지 않으므로 문의에 답하지 않습니다.</p>
+  <p><a href="https://quinnlee2001.github.io/">QuinnlyIRL의 다른 이야기 보기 →</a></p>
 </footer>
 
 <script>
