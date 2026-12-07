@@ -76,6 +76,11 @@ p{margin:0 0 1rem}
 .person{background:var(--card);border:1px solid var(--ink);display:flex;flex-direction:column}
 .photo{aspect-ratio:1/1;background:radial-gradient(circle at 50% 40%,#5d6b67,var(--wall-deep) 75%);box-shadow:inset 0 -6px 0 var(--c);border-bottom:1px solid var(--ink);overflow:hidden}
 .photo img{display:block;width:100%;height:100%;object-fit:cover}
+.photo{position:relative}
+.flipbar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;background:rgba(27,34,32,.78);color:var(--paper);font-family:"Nanum Gothic Coding",monospace}
+.flipbar button{font:inherit;font-size:1.25rem;line-height:1;min-width:2.75rem;min-height:2.1rem;padding:.3rem 0;color:var(--paper);background:none;border:0;cursor:pointer}
+.flipbar button:hover{color:#fff;background:var(--stamp)}
+.flipbar span{font-size:.8rem;font-weight:700}
 .person .txt{padding:.6rem .7rem .75rem}
 .person b{display:block;font-weight:800;font-size:1.15rem;line-height:1.3}
 .person small{display:block;color:var(--c);font-family:"Nanum Gothic Coding",monospace;font-weight:700;font-size:.8rem;line-height:1.45}
@@ -84,7 +89,7 @@ p{margin:0 0 1rem}
 .job::before{content:"들고 오는 볼일 · ";color:var(--stamp);font-family:"Nanum Gothic Coding",monospace;font-weight:700;font-size:.82rem}
 .say{display:block;font-style:normal;font-weight:700;font-size:.88rem;line-height:1.55;margin-top:.5rem;padding-left:.5rem;border-left:3px solid var(--c)}
 @media (max-width:760px){.people{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:540px){.people{grid-template-columns:1fr}.person{display:grid;grid-template-columns:104px 1fr}.photo{align-self:start;border-bottom:0;border-right:1px solid var(--ink)}}
+@media (max-width:540px){.people{grid-template-columns:1fr}.person{display:grid;grid-template-columns:104px 1fr}.photo{align-self:start;border-bottom:0;border-right:1px solid var(--ink)}.flipbar button{min-width:2rem}.flipbar span{font-size:.72rem}}
 
 .sub{margin:2rem 0 .7rem;padding-top:1rem;border-top:1px solid var(--ink);font-size:1.25rem}
 .life{list-style:none;margin:0 0 1rem;padding:0}
@@ -100,6 +105,8 @@ p{margin:0 0 1rem}
 .places li{margin:0;background:var(--card);border:1px solid var(--ink);border-left:8px solid var(--c,var(--ink));padding:.6rem .8rem .7rem}
 .places b{display:block;font-weight:800;font-size:1.1rem}
 .places span{display:block;font-size:.92rem;line-height:1.65}
+.places li img{display:block;width:calc(100% + 1.6rem);max-width:none;height:auto;aspect-ratio:5/1;object-fit:cover;margin:-.6rem -.8rem .55rem;border-bottom:1px solid var(--ink)}
+.placewide{display:block;width:100%;height:auto;aspect-ratio:5/1;object-fit:cover;border:1px solid var(--ink);margin:1rem 0 0}
 .stats7{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;margin:1.2rem 0}
 .stat.wide,.versus{grid-column:1/-1}
 .stat .what{margin:.3rem 0 .4rem;font-size:.97rem}
@@ -264,34 +271,35 @@ body.gated{overflow:hidden}
   <p class="formno">제2호의2 서식 · 출장지 안내</p>
   <h2>다니실 곳 <small class="mono">청사 다섯 곳, 차 한 대, 인천 여섯 곳</small></h2>
   <p>지하 2층에서 나서면 청소차가 닿는 곳은 어디든 출장지입니다. 출장비는 나오지 않습니다.</p>
+  <img class="placewide" src="images/places/corridor.webp" alt="청사 지하 복도 그림" width="1280" height="256" loading="lazy">
   <ul class="places">
-    <li style="--c:var(--vol)"><b>2팀 사무실</b><span>청사 지하 2층, 옛 소각로 관리동. 승강기는 지하 1층까지만 가고 한 층은 계단입니다. 창문이 없고 형광등 하나가 늘 깜빡입니다.</span></li>
-    <li style="--c:var(--faded)"><b>인사팀 창구</b><span>청사 1층. 번호표 기계는 늘 4번만 부릅니다. 이야기가 시작되는 곳입니다.</span></li>
-    <li style="--c:var(--vol)"><b>정비실</b><span>지하 2층 끝의 옛 보일러실. 서랍마다 팀원의 이름표가 붙어 있습니다.</span></li>
-    <li style="--c:var(--faded)"><b>구내식당</b><span>지하. 청소 인력과 2팀이 같이 쓰고, 외상 장부가 있습니다.</span></li>
-    <li style="--c:var(--stamp)"><b>지하 3층 문서고</b><span>잠겨 있습니다. 전출 간 사람들의 대장이 있다는 소문이 있습니다.</span></li>
-    <li style="--c:var(--vol)"><b>수거 차량</b><span>겉은 여느 청소차이고 뒤 칸이 작업실입니다. 계기판 옆에 무사고 일수가 적혀 있습니다.</span></li>
-    <li style="--c:var(--post)"><b>신도심</b><span>송도와 청라의 간척지에 선 유리 건물들. 배출자들이 삽니다. 건물마다 출입 기록이 남아 청소 용역 차림으로 들어갑니다.</span></li>
-    <li style="--c:var(--loan)"><b>남동 공단</b><span>녹슨 공장 지대. 의체 부품이 여기서 나옵니다.</span></li>
-    <li style="--c:var(--out)"><b>항만</b><span>컨테이너 야적장과 부두. 정식 부품과 밀수 부품이 같은 배로 들어옵니다.</span></li>
-    <li style="--c:var(--bail)"><b>구도심</b><span>동인천과 배다리의 낡은 골목. 기록이 덜 남고, 속단말 없는 노인과 할부가 잠긴 사람들이 삽니다.</span></li>
-    <li style="--c:var(--out)"><b>매립지</b><span>서쪽 끝. 넓고 조용해서 남의 눈을 피한 만남이 여기서 이뤄집니다.</span></li>
-    <li style="--c:var(--post)"><b>영종</b><span>공항. 드나드는 사람과 짐이 모두 기록됩니다. 높은 분이 급히 떠나거나 돌아올 때 의뢰가 생깁니다.</span></li>
+    <li style="--c:var(--vol)"><img src="images/places/office.webp" alt="2팀 사무실 그림" width="1280" height="256" loading="lazy"><b>2팀 사무실</b><span>청사 지하 2층, 옛 소각로 관리동. 승강기는 지하 1층까지만 가고 한 층은 계단입니다. 창문이 없고 형광등 하나가 늘 깜빡입니다.</span></li>
+    <li style="--c:var(--faded)"><img src="images/places/counter.webp" alt="인사팀 창구 그림" width="1280" height="256" loading="lazy"><b>인사팀 창구</b><span>청사 1층. 번호표 기계는 늘 4번만 부릅니다. 이야기가 시작되는 곳입니다.</span></li>
+    <li style="--c:var(--vol)"><img src="images/places/workshop.webp" alt="정비실 그림" width="1280" height="256" loading="lazy"><b>정비실</b><span>지하 2층 끝의 옛 보일러실. 서랍마다 팀원의 이름표가 붙어 있습니다.</span></li>
+    <li style="--c:var(--faded)"><img src="images/places/cafeteria.webp" alt="구내식당 그림" width="1280" height="256" loading="lazy"><b>구내식당</b><span>지하. 청소 인력과 2팀이 같이 쓰고, 외상 장부가 있습니다.</span></li>
+    <li style="--c:var(--stamp)"><img src="images/places/archive.webp" alt="지하 3층 문서고 그림" width="1280" height="256" loading="lazy"><b>지하 3층 문서고</b><span>잠겨 있습니다. 전출 간 사람들의 대장이 있다는 소문이 있습니다.</span></li>
+    <li style="--c:var(--vol)"><img src="images/places/truck.webp" alt="수거 차량 그림" width="1280" height="256" loading="lazy"><b>수거 차량</b><span>겉은 여느 청소차이고 뒤 칸이 작업실입니다. 계기판 옆에 무사고 일수가 적혀 있습니다.</span></li>
+    <li style="--c:var(--post)"><img src="images/places/newtown.webp" alt="신도심 그림" width="1280" height="256" loading="lazy"><b>신도심</b><span>송도와 청라의 간척지에 선 유리 건물들. 배출자들이 삽니다. 건물마다 출입 기록이 남아 청소 용역 차림으로 들어갑니다.</span></li>
+    <li style="--c:var(--loan)"><img src="images/places/factory.webp" alt="남동 공단 그림" width="1280" height="256" loading="lazy"><b>남동 공단</b><span>녹슨 공장 지대. 의체 부품이 여기서 나옵니다.</span></li>
+    <li style="--c:var(--out)"><img src="images/places/harbor.webp" alt="항만 그림" width="1280" height="256" loading="lazy"><b>항만</b><span>컨테이너 야적장과 부두. 정식 부품과 밀수 부품이 같은 배로 들어옵니다.</span></li>
+    <li style="--c:var(--bail)"><img src="images/places/oldtown.webp" alt="구도심 그림" width="1280" height="256" loading="lazy"><b>구도심</b><span>동인천과 배다리의 낡은 골목. 기록이 덜 남고, 속단말 없는 노인과 할부가 잠긴 사람들이 삽니다.</span></li>
+    <li style="--c:var(--out)"><img src="images/places/landfill.webp" alt="매립지 그림" width="1280" height="256" loading="lazy"><b>매립지</b><span>서쪽 끝. 넓고 조용해서 남의 눈을 피한 만남이 여기서 이뤄집니다.</span></li>
+    <li style="--c:var(--post)"><img src="images/places/airport.webp" alt="영종 그림" width="1280" height="256" loading="lazy"><b>영종</b><span>공항. 드나드는 사람과 짐이 모두 기록됩니다. 높은 분이 급히 떠나거나 돌아올 때 의뢰가 생깁니다.</span></li>
   </ul>
 </section>
 
 <section class="sheet" id="people">
   <p class="formno">제3호 서식 · 인원 현황 (비공식)</p>
   <h2>지하에는 네 조가 있습니다 <small class="mono">등장인물 스무 명</small></h2>
-  <p>팀원들이 온 사정에 따라 서로를 부르는 별명입니다. 서류에는 없습니다. 신입은 아직 어느 조도 아닙니다. 조 밖의 여덟 명도 저마다 볼일을 들고 옵니다.</p>
+  <p>팀원들이 온 사정에 따라 서로를 부르는 별명입니다. 서류에는 없습니다. 신입은 아직 어느 조도 아닙니다. 조 밖의 여덟 명도 저마다 볼일을 들고 옵니다. 사진 아래 화살표로 표정을 넘겨 보실 수 있습니다.</p>
   <div class="faction" style="--c:var(--bail)">
     <h3>보석조</h3>
     <p>감옥 대신 여기로 온 사람들. 건수를 채우면 풀려난다고 들었습니다.</p>
     <ul class="people">
-      <li class="person"><div class="photo"><img src="images/ha-dojin.webp" alt="하도진" width="640" height="640" loading="lazy"></div><div class="txt"><b>하도진</b><small>속단말 침입 · 남, 31</small><span>건수로 내기를 거는 경쟁자. 남의 속을 읽는 게 일이라 묻지 않고 맞힙니다.</span><span class="job">신입의 도장을 빌리자</span><em class="say">"신입 님 오늘 두 건이죠. 저는 세 건. 진 사람이 외상 갚기예요."</em></div></li>
-      <li class="person"><div class="photo"><img src="images/no-ajeong.webp" alt="노아정" width="640" height="640" loading="lazy"></div><div class="txt"><b>노아정</b><small>의체 정비와 응급 처치 · 여, 36</small><span>사람을 기계 점검하듯 대하는 정비사. 걱정은 수리 명세서의 비고 칸에 적습니다.</span><span class="job">신입의 몸 점검</span><em class="say">"왼쪽 어깨 유격 2밀리. 조입니다. 소리 나도 정상이에요."</em></div></li>
-      <li class="person"><div class="photo"><img src="images/gi-taeo.webp" alt="기태오" width="640" height="640" loading="lazy"></div><div class="txt"><b>기태오</b><small>운전과 운반 · 남, 24</small><span>무사고 일수에 목숨을 건 수칙쟁이 연하. 좋으면 좋은 티가 그대로 납니다.</span><span class="job">야간 수거에 같이 탈 사람이 없다</span><em class="say">"타. 벨트. 수칙 3번. 나 무사고 412일이야."</em></div></li>
-      <li class="person"><div class="photo"><img src="images/so-yena.webp" alt="소예나" width="640" height="640" loading="lazy"></div><div class="txt"><b>소예나</b><small>신분과 서류 위조 · 여, 29</small><span>사람을 제 작품처럼 가꾸는 완벽주의자. 신입의 겉 신분을 지어 와서 걸음부터 연습시킵니다.</span><span class="job">겉 신분을 지어 주고 부탁 하나를 건다</span><em class="say">"서른한 살, 보험 설계사, 고양이 알레르기. 외우세요. 걸음부터 다시."</em></div></li>
+      <li class="person" data-k="ha-dojin"><div class="photo"><img src="images/ha-dojin.webp" alt="하도진" width="640" height="640" loading="lazy"></div><div class="txt"><b>하도진</b><small>속단말 침입 · 남, 31</small><span>건수로 내기를 거는 경쟁자. 남의 속을 읽는 게 일이라 묻지 않고 맞힙니다.</span><span class="job">신입의 도장을 빌리자</span><em class="say">"신입 님 오늘 두 건이죠. 저는 세 건. 진 사람이 외상 갚기예요."</em></div></li>
+      <li class="person" data-k="no-ajeong"><div class="photo"><img src="images/no-ajeong.webp" alt="노아정" width="640" height="640" loading="lazy"></div><div class="txt"><b>노아정</b><small>의체 정비와 응급 처치 · 여, 36</small><span>사람을 기계 점검하듯 대하는 정비사. 걱정은 수리 명세서의 비고 칸에 적습니다.</span><span class="job">신입의 몸 점검</span><em class="say">"왼쪽 어깨 유격 2밀리. 조입니다. 소리 나도 정상이에요."</em></div></li>
+      <li class="person" data-k="gi-taeo"><div class="photo"><img src="images/gi-taeo.webp" alt="기태오" width="640" height="640" loading="lazy"></div><div class="txt"><b>기태오</b><small>운전과 운반 · 남, 24</small><span>무사고 일수에 목숨을 건 수칙쟁이 연하. 좋으면 좋은 티가 그대로 납니다.</span><span class="job">야간 수거에 같이 탈 사람이 없다</span><em class="say">"타. 벨트. 수칙 3번. 나 무사고 412일이야."</em></div></li>
+      <li class="person" data-k="so-yena"><div class="photo"><img src="images/so-yena.webp" alt="소예나" width="640" height="640" loading="lazy"></div><div class="txt"><b>소예나</b><small>신분과 서류 위조 · 여, 29</small><span>사람을 제 작품처럼 가꾸는 완벽주의자. 신입의 겉 신분을 지어 와서 걸음부터 연습시킵니다.</span><span class="job">겉 신분을 지어 주고 부탁 하나를 건다</span><em class="say">"서른한 살, 보험 설계사, 고양이 알레르기. 외우세요. 걸음부터 다시."</em></div></li>
     </ul>
   </div>
 
@@ -299,9 +307,9 @@ body.gated{overflow:hidden}
     <h3>할부조</h3>
     <p>회사에 잡힌 것이 있어 회사가 시에 빌려준 사람들. 다달이 독촉이 옵니다.</p>
     <ul class="people">
-      <li class="person"><div class="photo"><img src="images/ham-daeung.webp" alt="함대웅" width="640" height="640" loading="lazy"></div><div class="txt"><b>함대웅</b><small>현장의 힘쓰는 일 · 남, 33</small><span>넉살 좋은 현장 반장. 싼 요금제라 몸에서 광고가 나오는데, 사과하지 않고 받아칩니다.</span><span class="job">납부일의 대리 서명</span><em class="say">"「이번 달 할부, 아직이신가요?」 예, 아직입니다. 광고 끝났으니 마저 듭시다."</em></div></li>
-      <li class="person"><div class="photo"><img src="images/geum-darae.webp" alt="금다래" width="640" height="640" loading="lazy"></div><div class="txt"><b>금다래</b><small>감식과 분석 · 여, 27</small><span>어리버리한 천재. 덤벙대지만 분석은 틀린 적이 없습니다.</span><span class="job">잃어버린 시료를 팀장 몰래 찾자</span><em class="say">"혈흔 아니에요. 냉각액이에요. 이건 사람이 아니었어요."</em></div></li>
-      <li class="person"><div class="photo"><img src="images/seok-jiheon.webp" alt="석지헌" width="640" height="640" loading="lazy"></div><div class="txt"><b>석지헌</b><small>교섭과 회계 · 남, 34</small><span>말이 단 전직 영업맨. 예전에 가리던 작은 글씨를 이제는 먼저 읽어 줍니다.</span><span class="job">신입의 빚을 정리해 주겠다</span><em class="say">"고객님, 아니 신입 님. 서명 전에 7조 3항 보세요."</em></div></li>
+      <li class="person" data-k="ham-daeung"><div class="photo"><img src="images/ham-daeung.webp" alt="함대웅" width="640" height="640" loading="lazy"></div><div class="txt"><b>함대웅</b><small>현장의 힘쓰는 일 · 남, 33</small><span>넉살 좋은 현장 반장. 싼 요금제라 몸에서 광고가 나오는데, 사과하지 않고 받아칩니다.</span><span class="job">납부일의 대리 서명</span><em class="say">"「이번 달 할부, 아직이신가요?」 예, 아직입니다. 광고 끝났으니 마저 듭시다."</em></div></li>
+      <li class="person" data-k="geum-darae"><div class="photo"><img src="images/geum-darae.webp" alt="금다래" width="640" height="640" loading="lazy"></div><div class="txt"><b>금다래</b><small>감식과 분석 · 여, 27</small><span>어리버리한 천재. 덤벙대지만 분석은 틀린 적이 없습니다.</span><span class="job">잃어버린 시료를 팀장 몰래 찾자</span><em class="say">"혈흔 아니에요. 냉각액이에요. 이건 사람이 아니었어요."</em></div></li>
+      <li class="person" data-k="seok-jiheon"><div class="photo"><img src="images/seok-jiheon.webp" alt="석지헌" width="640" height="640" loading="lazy"></div><div class="txt"><b>석지헌</b><small>교섭과 회계 · 남, 34</small><span>말이 단 전직 영업맨. 예전에 가리던 작은 글씨를 이제는 먼저 읽어 줍니다.</span><span class="job">신입의 빚을 정리해 주겠다</span><em class="say">"고객님, 아니 신입 님. 서명 전에 7조 3항 보세요."</em></div></li>
     </ul>
   </div>
 
@@ -309,9 +317,9 @@ body.gated{overflow:hidden}
     <h3>전보조</h3>
     <p>본청에서 밀려 내려온 공무원들. 발령지가 조직도에 없습니다.</p>
     <ul class="people">
-      <li class="person"><div class="photo"><img src="images/guk-haewon.webp" alt="국해원" width="640" height="640" loading="lazy"></div><div class="txt"><b>국해원</b><small>조사와 심문 · 여, 35</small><span>믿기 전에 시험하는 조사관. 답을 아는 것을 묻습니다.</span><span class="job">신입이 윗선의 사람인지 알아본다</span><em class="say">"저는 압니다. 신입 님 입으로 듣고 싶습니다."</em></div></li>
-      <li class="person"><div class="photo"><img src="images/chu-yeongbae.webp" alt="추영배" width="640" height="640" loading="lazy"></div><div class="txt"><b>추영배</b><small>팀장 · 남, 44</small><span>닳고 나른한 아저씨. 책임을 피하는 척하다가 사고가 나면 제 도장을 찍습니다. 신입에게만 무릅니다.</span><span class="job">신입 교육과 영수증 서명</span><em class="say">"신입, 그거 원칙대로 하면 내가 결재를 해야 되거든. 그러니까 원칙대로 하지 말자."</em></div></li>
-      <li class="person"><div class="photo"><img src="images/ye-seojin.webp" alt="예서진" width="640" height="640" loading="lazy"></div><div class="txt"><b>예서진</b><small>대외 대응 · 여, 32</small><span>남에게는 상냥하고 당신에게만 말이 짧습니다. 까닭이 있습니다.</span><span class="job">인수인계</span><em class="say">"인수인계서예요. 세 장이에요. 읽고 모르는 건 묻지 마세요."</em></div></li>
+      <li class="person" data-k="guk-haewon"><div class="photo"><img src="images/guk-haewon.webp" alt="국해원" width="640" height="640" loading="lazy"></div><div class="txt"><b>국해원</b><small>조사와 심문 · 여, 35</small><span>믿기 전에 시험하는 조사관. 답을 아는 것을 묻습니다.</span><span class="job">신입이 윗선의 사람인지 알아본다</span><em class="say">"저는 압니다. 신입 님 입으로 듣고 싶습니다."</em></div></li>
+      <li class="person" data-k="chu-yeongbae"><div class="photo"><img src="images/chu-yeongbae.webp" alt="추영배" width="640" height="640" loading="lazy"></div><div class="txt"><b>추영배</b><small>팀장 · 남, 44</small><span>닳고 나른한 아저씨. 책임을 피하는 척하다가 사고가 나면 제 도장을 찍습니다. 신입에게만 무릅니다.</span><span class="job">신입 교육과 영수증 서명</span><em class="say">"신입, 그거 원칙대로 하면 내가 결재를 해야 되거든. 그러니까 원칙대로 하지 말자."</em></div></li>
+      <li class="person" data-k="ye-seojin"><div class="photo"><img src="images/ye-seojin.webp" alt="예서진" width="640" height="640" loading="lazy"></div><div class="txt"><b>예서진</b><small>대외 대응 · 여, 32</small><span>남에게는 상냥하고 당신에게만 말이 짧습니다. 까닭이 있습니다.</span><span class="job">인수인계</span><em class="say">"인수인계서예요. 세 장이에요. 읽고 모르는 건 묻지 마세요."</em></div></li>
     </ul>
   </div>
 
@@ -319,8 +327,8 @@ body.gated{overflow:hidden}
     <h3>지원조</h3>
     <p>제 발로 온 사람들. 둘뿐이고, 왜 왔는지는 아무도 모릅니다.</p>
     <ul class="people">
-      <li class="person"><div class="photo"><img src="images/maeng-haru.webp" alt="맹하루" width="640" height="640" loading="lazy"></div><div class="txt"><b>맹하루</b><small>현장 · 여, 26</small><span>없는 부서에서 혼자 근로계약서와 연차를 따지고 남의 몫까지 챙깁니다.</span><span class="job">잠긴 문서고를 같이 뒤지자</span><em class="say">"신입, 근로계약서 받았어? 못 받았지. 나도. 그래서 내가 써 왔어."</em></div></li>
-      <li class="person"><div class="photo"><img src="images/mun-jaegyeong.webp" alt="문재경" width="640" height="640" loading="lazy"></div><div class="txt"><b>문재경</b><small>서류와 현장 정리 · 남, 37</small><span>말수 적은 무심한 사람. 말을 걸면 쓰던 서류를 다 쓰고 답합니다. 몸에 기계가 하나도 없습니다.</span><span class="job">제게 온 전자 문서를 읽어 달라</span><em class="say">"양식은 두 부지요. 한 부는 제가 철하고, 한 부는 없던 것이 되고."</em></div></li>
+      <li class="person" data-k="maeng-haru"><div class="photo"><img src="images/maeng-haru.webp" alt="맹하루" width="640" height="640" loading="lazy"></div><div class="txt"><b>맹하루</b><small>현장 · 여, 26</small><span>없는 부서에서 혼자 근로계약서와 연차를 따지고 남의 몫까지 챙깁니다.</span><span class="job">잠긴 문서고를 같이 뒤지자</span><em class="say">"신입, 근로계약서 받았어? 못 받았지. 나도. 그래서 내가 써 왔어."</em></div></li>
+      <li class="person" data-k="mun-jaegyeong"><div class="photo"><img src="images/mun-jaegyeong.webp" alt="문재경" width="640" height="640" loading="lazy"></div><div class="txt"><b>문재경</b><small>서류와 현장 정리 · 남, 37</small><span>말수 적은 무심한 사람. 말을 걸면 쓰던 서류를 다 쓰고 답합니다. 몸에 기계가 하나도 없습니다.</span><span class="job">제게 온 전자 문서를 읽어 달라</span><em class="say">"양식은 두 부지요. 한 부는 제가 철하고, 한 부는 없던 것이 되고."</em></div></li>
     </ul>
   </div>
 
@@ -328,10 +336,10 @@ body.gated{overflow:hidden}
     <h3>청사</h3>
     <p>조에 들지 않지만 같은 건물에서 2팀과 마주치는 사람들입니다.</p>
     <ul class="people">
-      <li class="person"><div class="photo"><img src="images/sunja-imo.webp" alt="순자 이모" width="640" height="640" loading="lazy"></div><div class="txt"><b>순자 이모</b><small>지하 구내식당 조리사 · 여, 62</small><span>누구에게나 밥을 한 주걱 더 풉니다. 외상 장부가 있습니다.</span><span class="job">신입의 첫 끼</span><em class="say">"더 먹어. 외상은 달아 놨어."</em></div></li>
-      <li class="person"><div class="photo"><img src="images/ban-yongtaek.webp" alt="반용택" width="640" height="640" loading="lazy"></div><div class="txt"><b>반용택</b><small>인사팀 4번 창구 주사 · 남, 55</small><span>19년째 창구를 지킵니다. 스캔을 다 해 놓고 종이 양식을 내밉니다.</span><span class="job">빠진 서식의 보완과 도장</span><em class="say">"스캔은 스캔이고 양식은 양식입니다. 자필로 쓰세요."</em></div></li>
-      <li class="person"><div class="photo"><img src="images/o-serin.webp" alt="오세린" width="640" height="640" loading="lazy"></div><div class="txt"><b>오세린</b><small>2팀 관제 주무관 · 여, 27</small><span>칸막이 뒤에서 나오지 않고 무전으로만 존재합니다. 무전 끝에 날씨를 한마디 붙입니다.</span><span class="job">현장을 본 대로 말해 줄 눈</span><em class="say">"왼쪽 골목에 카메라 둘이요. 3분 남았어요. 저녁엔 비 온대요."</em></div></li>
-      <li class="person"><div class="photo"><img src="images/tak-jeonggil.webp" alt="탁정길" width="640" height="640" loading="lazy"></div><div class="txt"><b>탁정길</b><small>공단 이사장 · 남, 63</small><span>2팀이 있다는 것을 모르는 것으로 되어 있습니다. 복도에서 마주치면 길을 돌아갑니다.</span><span class="job">마주친 일을 없던 일로 해 달라</span><em class="say">"……누구시더라. 아니, 됐습니다. 못 본 걸로 하지요."</em></div></li>
+      <li class="person" data-k="sunja-imo"><div class="photo"><img src="images/sunja-imo.webp" alt="순자 이모" width="640" height="640" loading="lazy"></div><div class="txt"><b>순자 이모</b><small>지하 구내식당 조리사 · 여, 62</small><span>누구에게나 밥을 한 주걱 더 풉니다. 외상 장부가 있습니다.</span><span class="job">신입의 첫 끼</span><em class="say">"더 먹어. 외상은 달아 놨어."</em></div></li>
+      <li class="person" data-k="ban-yongtaek"><div class="photo"><img src="images/ban-yongtaek.webp" alt="반용택" width="640" height="640" loading="lazy"></div><div class="txt"><b>반용택</b><small>인사팀 4번 창구 주사 · 남, 55</small><span>19년째 창구를 지킵니다. 스캔을 다 해 놓고 종이 양식을 내밉니다.</span><span class="job">빠진 서식의 보완과 도장</span><em class="say">"스캔은 스캔이고 양식은 양식입니다. 자필로 쓰세요."</em></div></li>
+      <li class="person" data-k="o-serin"><div class="photo"><img src="images/o-serin.webp" alt="오세린" width="640" height="640" loading="lazy"></div><div class="txt"><b>오세린</b><small>2팀 관제 주무관 · 여, 27</small><span>칸막이 뒤에서 나오지 않고 무전으로만 존재합니다. 무전 끝에 날씨를 한마디 붙입니다.</span><span class="job">현장을 본 대로 말해 줄 눈</span><em class="say">"왼쪽 골목에 카메라 둘이요. 3분 남았어요. 저녁엔 비 온대요."</em></div></li>
+      <li class="person" data-k="tak-jeonggil"><div class="photo"><img src="images/tak-jeonggil.webp" alt="탁정길" width="640" height="640" loading="lazy"></div><div class="txt"><b>탁정길</b><small>공단 이사장 · 남, 63</small><span>2팀이 있다는 것을 모르는 것으로 되어 있습니다. 복도에서 마주치면 길을 돌아갑니다.</span><span class="job">마주친 일을 없던 일로 해 달라</span><em class="say">"……누구시더라. 아니, 됐습니다. 못 본 걸로 하지요."</em></div></li>
     </ul>
   </div>
 
@@ -339,10 +347,10 @@ body.gated{overflow:hidden}
     <h3>윗선과 바깥</h3>
     <p>청사 밖에서 2팀의 목줄을 쥐거나 거래하는 사람들입니다.</p>
     <ul class="people">
-      <li class="person"><div class="photo"><img src="images/cha-yungyeong.webp" alt="차윤경" width="640" height="640" loading="lazy"></div><div class="txt"><b>차윤경</b><small>시청 보좌관 · 여, 46</small><span>의뢰서를 들고 내려오는 사람. 늘 웃고, 부탁처럼 말합니다.</span><span class="job">오늘 치 의뢰서</span><em class="say">"이번에도 부탁 좀 드릴게요. 어려운 건 아니에요."</em></div></li>
-      <li class="person"><div class="photo"><img src="images/yeo-sangwoo.webp" alt="여상우" width="640" height="640" loading="lazy"></div><div class="txt"><b>여상우</b><small>검찰 · 남, 43</small><span>보석조의 담당 검사. 약속을 서류로만 합니다.</span><span class="job">조건 변경의 통보와 수령 서명</span><em class="say">"말로 한 건 없던 겁니다. 서류로 주세요."</em></div></li>
-      <li class="person"><div class="photo"><img src="images/eun-chaeryeong.webp" alt="은채령" width="640" height="640" loading="lazy"></div><div class="txt"><b>은채령</b><small>도원캐피탈 채권 담당 과장 · 여, 34</small><span>다달이 찾아오는 상냥한 독촉장.</span><span class="job">신입의 미납 채무 확인</span><em class="say">"고객님, 이번 달은 서비스가 일시 조정될 수 있어요. 미리 안내드려요!"</em></div></li>
-      <li class="person"><div class="photo"><img src="images/kkangtong.webp" alt="깡통" width="640" height="640" loading="lazy"></div><div class="txt"><b>깡통</b><small>항만의 부품상 · 남, 33</small><span>컨테이너 하나가 가게입니다. 값을 부르고 덤으로 소문을 얹습니다.</span><span class="job">소문을 살 손님</span><em class="say">"있지. 값은 부르는 대로. 소문은 덤이야."</em></div></li>
+      <li class="person" data-k="cha-yungyeong"><div class="photo"><img src="images/cha-yungyeong.webp" alt="차윤경" width="640" height="640" loading="lazy"></div><div class="txt"><b>차윤경</b><small>시청 보좌관 · 여, 46</small><span>의뢰서를 들고 내려오는 사람. 늘 웃고, 부탁처럼 말합니다.</span><span class="job">오늘 치 의뢰서</span><em class="say">"이번에도 부탁 좀 드릴게요. 어려운 건 아니에요."</em></div></li>
+      <li class="person" data-k="yeo-sangwoo"><div class="photo"><img src="images/yeo-sangwoo.webp" alt="여상우" width="640" height="640" loading="lazy"></div><div class="txt"><b>여상우</b><small>검찰 · 남, 43</small><span>보석조의 담당 검사. 약속을 서류로만 합니다.</span><span class="job">조건 변경의 통보와 수령 서명</span><em class="say">"말로 한 건 없던 겁니다. 서류로 주세요."</em></div></li>
+      <li class="person" data-k="eun-chaeryeong"><div class="photo"><img src="images/eun-chaeryeong.webp" alt="은채령" width="640" height="640" loading="lazy"></div><div class="txt"><b>은채령</b><small>도원캐피탈 채권 담당 과장 · 여, 34</small><span>다달이 찾아오는 상냥한 독촉장.</span><span class="job">신입의 미납 채무 확인</span><em class="say">"고객님, 이번 달은 서비스가 일시 조정될 수 있어요. 미리 안내드려요!"</em></div></li>
+      <li class="person" data-k="kkangtong"><div class="photo"><img src="images/kkangtong.webp" alt="깡통" width="640" height="640" loading="lazy"></div><div class="txt"><b>깡통</b><small>항만의 부품상 · 남, 33</small><span>컨테이너 하나가 가게입니다. 값을 부르고 덤으로 소문을 얹습니다.</span><span class="job">소문을 살 손님</span><em class="say">"있지. 값은 부르는 대로. 소문은 덤이야."</em></div></li>
     </ul>
   </div>
 
@@ -459,6 +467,19 @@ body.gated{overflow:hidden}
     var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     setTimeout(function(){lock(false);},still?0:800);
   });
+
+  var EM=[['','기본'],['smile','미소'],['laugh','웃음'],['tender','다정'],['shy','부끄럼'],['puzzled','의문'],['flustered','당황'],['wary','경계'],['jealous','질투'],['scorn','경멸'],['angry','분노'],['sad','슬픔'],['cry','울음'],['afraid','두려움'],['pain','고통'],['sleepy','졸림']];
+  var ps=document.querySelectorAll('.person[data-k]');
+  for(var j=0;j<ps.length;j++){(function(li){
+    var k=li.getAttribute('data-k'),ph=li.querySelector('.photo'),img=ph.querySelector('img'),orig=img.getAttribute('src'),nm=img.getAttribute('alt'),at=0;
+    var bar=document.createElement('div');bar.className='flipbar';
+    bar.innerHTML='<button type="button" aria-label="'+nm+' 이전 표정">‹</button><span aria-live="polite">기본</span><button type="button" aria-label="'+nm+' 다음 표정">›</button>';
+    var lab=bar.querySelector('span'),bt=bar.querySelectorAll('button');
+    var show=function(i){at=(i+EM.length)%EM.length;img.src=at?'images/emo/'+k+'/'+EM[at][0]+'.webp':orig;img.alt=at?nm+', '+EM[at][1]:nm;lab.textContent=EM[at][1];};
+    bt[0].addEventListener('click',function(){show(at-1);});
+    bt[1].addEventListener('click',function(){show(at+1);});
+    ph.appendChild(bar);
+  })(ps[j]);}
 })();
 </script>
 
