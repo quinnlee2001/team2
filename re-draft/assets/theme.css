@@ -1,0 +1,117 @@
+/* 〈특수폐기물 2팀은 없는 부서입니다 RE〉 사이트의 작품 꼴(제작가이드 8-5 '작품마다의 꼴', 2026-12-09 특폐 RE 챗).
+   공통 틀(crack-site.css) 다음에 부른다. 자리·차례·움직임은 건드리지 않고 겉만 바꾼다.
+   방향(총괄): 인천 사이버펑크 관공서. 네온이 아니라 형광등. 짙은 청회색 지하 바탕에 청록(관제 화면, 카드의 모니터 빛) 강조,
+   둘째 강조는 경고 주황(지하 복도 바닥의 경고 띠, 녹슨 공단), 접수 도장의 붉은색은 도장 장식에만.
+   고정폭 문서번호 꼬리표(문서번호 2팀-RE-001), 각진 칩, 결재란(배출자 칸은 빔)과 '해당 없음'·'접수' 도장, 옅은 격자와 주사선 바탕,
+   이용 안내는 발령 통지서 꼴(제 01 호, 종이 서식, 철한 구멍). 움직이는 장식 없음. 대비는 모두 4.5:1 이상(잰 값은 설계문서 변경 이력).
+   원본은 크랙 저장소 도구/teuk_re_theme.css, teuk_re_site.py 가 assets/theme.css 로 복사한다. */
+:root{
+  --bg:#0d1316; --panel:#131c20; --panel2:#1a252a; --line:rgba(140,205,198,.17);
+  --text:#e3e8e4; --muted:#9fb1af; --accent:#4fc9b8; --accent-ink:#04120f; --accent2:#f2a23c;
+  --font-head:"Do Hyeon","Noto Sans KR",sans-serif;
+  --font-label:"IBM Plex Mono",ui-monospace,monospace; --label-case:uppercase; --label-track:.12em;
+  --radius:2px; --btn-radius:2px; --chip-radius:0;
+  --frame:1px solid rgba(79,201,184,.32);
+  --head-mark:"";
+  --paper:#e6e2d4; --paper-ink:#1b2225; --paper-dim:#4d585a; --stamp:#d8483c; --stamp-ink:#b22f25;
+  --hazard:repeating-linear-gradient(-45deg,#e8b33a 0 10px,#151a1c 10px 20px);
+  /* 옅은 모눈(서식 용지) + 가는 주사선(관제 화면) + 위쪽 청록 형광 */
+  --bg-art:radial-gradient(ellipse 70% 38% at 80% -6%,rgba(79,201,184,.10),transparent 70%),
+           repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px),
+           linear-gradient(rgba(140,205,198,.035) 1px,transparent 1px) 0 0/32px 32px,
+           linear-gradient(90deg,rgba(140,205,198,.035) 1px,transparent 1px) 0 0/32px 32px;
+}
+
+/* 머리 띠: 아래에 지하 복도 바닥의 경고 띠 */
+.topbar{border-bottom:0}
+.topbar::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:var(--hazard);opacity:.85;pointer-events:none}
+.brand small{font-family:var(--font-label);letter-spacing:.12em}
+.toc a{font-family:var(--font-head);font-size:1rem}
+
+/* 절 머리: 고정폭 문서번호 꼬리표 '문서번호 2팀-RE-001 / …', 제목 앞 주황 네모 */
+.sec-head .idx{color:var(--accent)}
+.sec-head .idx::before{content:"문서번호 2팀-RE-0";color:var(--muted)}
+.sec-head h2::before{content:"";display:inline-block;width:.42em;height:.42em;margin-right:.35em;vertical-align:.18em;background:var(--accent2)}
+.sec-head h2 .dot{color:var(--accent2)}
+.sec-head{border-bottom:1px dashed var(--line);padding-bottom:.9rem}
+
+/* 첫 화면: 문서 줄, 결재란(배출자 칸은 비어 있음), 그림에 주사선과 '해당 없음' 도장 */
+.eyebrow{color:var(--accent);border:1px solid var(--line);display:inline-block;padding:.25rem .6rem;background:rgba(13,19,22,.6)}
+.hero .one{color:var(--text)}
+.sign{display:inline-grid;grid-template-columns:repeat(3,4.2rem);margin-top:1.3rem;border:1px solid var(--muted)}
+.sign span{display:grid;grid-template-rows:auto 3.4rem;text-align:center}
+.sign span+span{border-left:1px solid var(--muted)}
+.sign small{font-family:var(--font-label);font-size:.72rem;letter-spacing:.06em;color:var(--muted);border-bottom:1px solid var(--muted);padding:.12rem 0}
+.sign b{display:grid;place-items:center;font-family:var(--font-head);font-weight:400;font-size:1.05rem;color:#ff7468}
+.sign span:not(:last-child) b{background:radial-gradient(circle at 50% 50%,transparent 0 1rem,rgba(255,116,104,.9) 1rem 1.1rem,transparent 1.1rem)}
+.hero figure::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px)}
+.hero figure::after{content:"해당 없음";position:absolute;top:1.1rem;right:1rem;z-index:2;padding:.3rem .7rem;border:3px double #ff7468;color:#ff7468;background:rgba(13,19,22,.9);
+  font-family:var(--font-head);font-size:1.25rem;letter-spacing:.08em;transform:rotate(-8deg);pointer-events:none}
+.hero figcaption{z-index:2}
+.hero figcaption span{color:#d3dcda}
+.strip b{color:var(--accent2);font-family:var(--font-label);font-weight:600}
+.strip span{font-family:var(--font-label);font-size:.8rem}
+
+/* 상자: 판 위쪽 가는 청록 줄, 꼬리표는 고정폭 */
+.box{border-top:2px solid rgba(79,201,184,.5)}
+.box.fac,.box.stat{border-top-width:3px;border-top-color:var(--fc)}
+.fac dt,.stat dt{font-family:var(--font-label);letter-spacing:.06em}
+.callout{border-left-color:var(--accent2)}
+
+/* 거르기·칩: 각진 서류 꼬리표 */
+.filters button,.ptabs button{font-family:var(--font-head);font-size:.98rem}
+.filters button b{font-family:var(--font-label)}
+.tag{font-family:var(--font-label);font-size:.72rem;letter-spacing:.04em}
+
+/* 인물 카드: 오른쪽 위에 고정폭 인원 번호, 누르면 청록 테 */
+.pcard .ph::after{content:attr(data-no);position:absolute;right:8px;top:8px;padding:.05rem .4rem;font-family:var(--font-label);font-size:.72rem;letter-spacing:.06em;
+  color:var(--accent);background:rgba(4,12,12,.8);border:1px solid rgba(79,201,184,.45);pointer-events:none}
+.pcard:hover .ph,.pcard:focus-visible .ph{box-shadow:0 0 0 1px var(--accent)}
+.pcard .role{color:var(--accent)}
+.pm .path{color:var(--accent)}
+.pm .chips span{font-family:var(--font-label);font-size:.78rem;border-color:rgba(79,201,184,.4)}
+.pm .ties button{border-radius:0}
+
+/* 역할: 미리 채운 양식은 서식 종이 */
+.role-card pre{background:var(--paper);color:var(--paper-ink);border-radius:0;font-family:var(--font-label);font-size:.78rem;line-height:1.6;border-left:4px solid var(--accent2)}
+
+/* 장소: 탭 위 작은 글은 고정폭 */
+.ptabs button small{font-family:var(--font-label);font-size:.68rem}
+.place .area{color:var(--accent)}
+
+/* 이용 안내: 발령 통지서 — 번호는 '제 01 호', 양식은 철한 구멍이 있는 서식 종이에 '접수' 도장 */
+.manual{border-top:1px dashed var(--line)}
+.manual>header .n{color:var(--accent2)}
+.manual>header .n::before{content:"제 "}
+.manual>header .n::after{content:" 호"}
+.manual>header h3{font-size:1.6rem}
+.form{position:relative;background:var(--paper);color:var(--paper-ink);border:none;border-radius:0;padding:1.1rem 1.2rem 1.2rem 2.6rem;box-shadow:0 2px 0 rgba(0,0,0,.35);
+  background-image:radial-gradient(circle at 1.15rem 2.2rem,#0d1316 0 .34rem,transparent .36rem),radial-gradient(circle at 1.15rem calc(100% - 2.2rem),#0d1316 0 .34rem,transparent .36rem)}
+.form h4{color:var(--paper-ink);border-bottom:2px solid var(--paper-ink);padding-bottom:.35rem;margin-bottom:.7rem;padding-right:4.4rem}
+.form dt{color:var(--paper-dim);font-family:var(--font-label);font-size:.8rem}
+.form dd{color:var(--paper-ink)}
+.form dt,.form dd{border-bottom:1px solid rgba(27,34,37,.14);padding-bottom:.3rem}
+.form::after{content:"접수";position:absolute;top:.65rem;right:.9rem;display:grid;place-items:center;width:3.2rem;height:3.2rem;border:2px solid var(--stamp-ink);border-radius:50%;
+  color:var(--stamp-ink);font-family:var(--font-head);font-size:1.05rem;transform:rotate(-12deg)}
+.steps li::before{border-radius:0;border-color:var(--accent);font-family:var(--font-label)}
+.code{background:#071013;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0;font-family:var(--font-label);font-size:.82rem}
+.ladder li{border-radius:0}
+.cmd{border-radius:0}
+.cmd code{font-family:var(--font-label)}
+.ticks li::before{border-radius:0;background:var(--accent2)}
+
+/* 마지막 입장: 위아래 경고 띠 */
+.enter{position:relative;border:0;background:linear-gradient(180deg,rgba(79,201,184,.06),transparent 60%)}
+.enter::before,.enter::after{content:"";position:absolute;left:0;right:0;height:6px;background:var(--hazard);opacity:.8}
+.enter::before{top:0}
+.enter::after{bottom:0}
+footer.foot .last{font-family:var(--font-head)}
+
+@media (max-width:560px){
+  .eyebrow .d{display:block}   /* 줄마다 끝줄이 되어 양쪽 맞춤으로 벌어지지 않게 */
+  .form{padding-left:2.2rem}
+  .form h4{padding-right:3.6rem}
+  .form::after{width:2.7rem;height:2.7rem;font-size:.85rem}
+  .hero figure::after{font-size:1rem}
+  .sign{grid-template-columns:repeat(3,3.6rem)}
+}
