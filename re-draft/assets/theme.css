@@ -115,3 +115,5 @@ footer.foot .last{font-family:var(--font-head)}
   .hero figure::after{font-size:1rem}
   .sign{grid-template-columns:repeat(3,3.6rem)}
 }
+/* 장소 그림을 걷어 장소 칸은 글만(2026-12-22, 제작자 12-21 "배경 이미지도 취소하자") */
+.place{grid-template-columns:1fr}
